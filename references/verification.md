@@ -1,8 +1,10 @@
 # 第二阶段验收
 
-Windows 11 x64，Python 3.12.10。`python -m unittest discover -s tests -v` 实跑 42 项，通过 41 项，文件符号链接因 WinError 1314 跳过，目录联接测试通过。`tests/render_examples.py` 实绘 24 个输入文件共 30 张 PNG，新增图逐张查看。数电核对半加器、选择器、译码器、D 与模四计数器波形、非法时间轴和期望冲突，T 与 JK 验证状态序列。模电实绘反相运放、RC、NPN 和 NMOS。RL 验证时间常数，未完成 PNP、PMOS 实图验收或真实器件测试。
+Windows 11 x64，Python 3.12.10。`python -m unittest discover -s tests -v` 实跑 42 项，通过 41 项，文件符号链接因 WinError 1314 跳过，目录联接测试通过。`tests/render_examples.py` 实绘 24 个输入文件共 30 张 PNG，新增图逐张查看。数电核对半加器、选择器、译码器、D 与模四计数器波形、非法时间轴和期望冲突，T 与 JK 验证状态序列。模电实绘反相运放、RC、NPN 和 NMOS。另行实绘 [PNP、PMOS 和 RL 响应](extra.json)，查看了三个图的引脚、电源方向和曲线。未测试真实器件。
 
-PowerShell 5 独立空目录与新建虚拟环境验证基础版、重复安装、配置保留、加装电路和归档卸载。错题验证正反面、重复题、复习等级与次数、筛选、复制迁移。PDF 验证单题、配对、先题后解、页码和回读，查看过 7 页定积分册、4 页电路册和触发器题面及解析。未上纸打印。图形采样和边界检查不替代数学验算。
+[GitHub Actions 的全新 Windows Server 2025 运行器](https://github.com/sumireaka/study-card-skill/actions/runs/52691603405) 使用 Noto Sans SC 测试字体，首次安装、重复安装、加装电路、升级、卸载均通过，示例实际输出四次。未在新装的 Windows 11 桌面系统上验证。
+
+本机 PowerShell 5 独立空目录与新建虚拟环境验证基础版、重复安装、配置保留、加装电路和归档卸载。错题验证正反面、重复题、复习等级与次数、筛选、复制迁移。PDF 验证单题、配对、先题后解、页码和回读，查看过 7 页定积分册、4 页电路册和触发器题面及解析。未上纸打印。图形采样和边界检查不替代数学验算。
 
 在同一台机器运行 `python tests/benchmark.py --runs 5`。下表为秒，均含写入 PNG，不含 Agent 耗时。
 

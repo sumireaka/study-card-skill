@@ -1,0 +1,167 @@
+[
+  {
+    "title": "PNP",
+    "rows": [
+      {
+        "circuit": {
+          "nodes": {
+            "I": [
+              -3,
+              0
+            ],
+            "V": [
+              0.7516666667,
+              -3.8
+            ],
+            "Z": [
+              0.7516666667,
+              2.6
+            ]
+          },
+          "devices": [
+            {
+              "kind": "pnp",
+              "at": [
+                0,
+                0
+              ],
+              "pins": {
+                "base": "B",
+                "collector": "C",
+                "emitter": "E"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "kind": "wire",
+              "from": "I",
+              "to": "B"
+            },
+            {
+              "kind": "resistor",
+              "from": "V",
+              "to": "C",
+              "id": "R",
+              "value": 2,
+              "unit": "kΩ"
+            },
+            {
+              "kind": "wire",
+              "from": "E",
+              "to": "Z"
+            }
+          ],
+          "ground": [
+            "V"
+          ],
+          "labels": [
+            {
+              "node": "Z",
+              "label": "+5 V"
+            },
+            {
+              "node": "I",
+              "label": "B (in)"
+            },
+            {
+              "node": "C",
+              "label": "C (out)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "PMOS",
+    "rows": [
+      {
+        "circuit": {
+          "nodes": {
+            "I": [
+              -3,
+              1.1666666666666667
+            ],
+            "V": [
+              0,
+              -3.8
+            ],
+            "Z": [
+              0,
+              2.6
+            ]
+          },
+          "devices": [
+            {
+              "kind": "pmos",
+              "at": [
+                0,
+                0
+              ],
+              "pins": {
+                "gate": "G",
+                "drain": "D",
+                "source": "S"
+              }
+            }
+          ],
+          "branches": [
+            {
+              "kind": "wire",
+              "from": "I",
+              "to": "G"
+            },
+            {
+              "kind": "resistor",
+              "from": "V",
+              "to": "D",
+              "id": "R",
+              "value": 2,
+              "unit": "kΩ"
+            },
+            {
+              "kind": "wire",
+              "from": "S",
+              "to": "Z"
+            }
+          ],
+          "ground": [
+            "V"
+          ],
+          "labels": [
+            {
+              "node": "Z",
+              "label": "+5 V"
+            },
+            {
+              "node": "I",
+              "label": "G (in)"
+            },
+            {
+              "node": "D",
+              "label": "D (out)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "title": "RL",
+    "rows": [
+      {
+        "response": {
+          "model": "RL",
+          "R": 100,
+          "L": 0.1,
+          "volts": 1,
+          "views": [
+            "frequency",
+            "step"
+          ]
+        }
+      }
+    ]
+  }
+]
