@@ -1,0 +1,58 @@
+{
+  "topic": "电路实验室   /   负反馈",
+  "title": "反相放大器的增益",
+  "question": "理想运放在线性区工作，输入为 0.2 V。求闭环电压增益与输出。",
+  "first": "先沿反馈电阻走回运放。输出接回负端形成负反馈，正端接地，因此负端电位近似为零。",
+  "rows": [
+    {
+      "circuit": {
+        "nodes": {"I":[-5,0],"J":[-1,0],"A":[-1,2.4],"B":[3.5,2.4],"Y":[3.5,-0.625],"G":[-1,-1.25]},
+        "devices": [{"kind":"opamp","at":[0,0],"pins":{"minus":"M","plus":"P","out":"O"}}],
+        "branches": [
+          {"kind":"resistor","from":"I","to":"J","id":"R1","value":10,"unit":"kΩ"},
+          {"kind":"wire","from":"J","to":"M"},
+          {"kind":"wire","from":"J","to":"A"},
+          {"kind":"resistor","from":"A","to":"B","id":"Rf","value":40,"unit":"kΩ"},
+          {"kind":"wire","from":"B","to":"Y"},
+          {"kind":"wire","from":"O","to":"Y"},
+          {"kind":"wire","from":"P","to":"G"}
+        ],
+        "ground": ["G"],
+        "labels": [{"node":"I","label":"Vin"},{"node":"Y","label":"Vout"}],
+        "expect": [{"part":"Rf","between":["M","O"]},{"part":"R1","between":["I","M"]}]
+      }
+    },
+    {"step":"输入端不吸收电流。流经输入电阻的电流也流经反馈电阻。"},
+    {"math":"\\frac{V_i-0}{R_1}=\\frac{0-V_o}{R_f}"},
+    {"step":"沿电流方向列压降，移项后保留负号。"},
+    {"math":"A_v=-\\frac{R_f}{R_1}=-\\frac{40}{10}=-4"},
+    {"check":"两只电阻的电流均为 20 μA。图中省略供电，假设输出摆幅足够。"},
+    {"pitfall":"虚地只说明电位为零，不能把负端直接接地。"},
+    {"result":"V_o=-4\\times0.2\\,\\mathrm{V}=-0.8\\,\\mathrm{V}"}
+  ],
+  "review": {
+    "subject": "电子技术",
+    "chapter": "负反馈",
+    "knowledge": "负反馈",
+    "figures": [
+      {
+        "circuit": {
+          "nodes": {"I":[-5,0],"J":[-1,0],"A":[-1,2.4],"B":[3.5,2.4],"Y":[3.5,-0.625],"G":[-1,-1.25]},
+          "devices": [{"kind":"opamp","at":[0,0],"pins":{"minus":"M","plus":"P","out":"O"}}],
+          "branches": [
+            {"kind":"resistor","from":"I","to":"J","id":"R1","value":10,"unit":"kΩ"},
+            {"kind":"wire","from":"J","to":"M"},
+            {"kind":"wire","from":"J","to":"A"},
+            {"kind":"resistor","from":"A","to":"B","id":"Rf","value":40,"unit":"kΩ"},
+            {"kind":"wire","from":"B","to":"Y"},
+            {"kind":"wire","from":"O","to":"Y"},
+            {"kind":"wire","from":"P","to":"G"}
+          ],
+          "ground": ["G"],
+          "labels": [{"node":"I","label":"Vin"},{"node":"Y","label":"Vout"}],
+          "expect": [{"part":"Rf","between":["M","O"]},{"part":"R1","between":["I","M"]}]
+        }
+      }
+    ]
+  }
+}

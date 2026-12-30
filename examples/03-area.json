@@ -1,0 +1,28 @@
+{
+  "topic": "定积分  /  曲线围成的面积",
+  "title": "先看谁在上面，再算面积",
+  "question": "求直线与抛物线围成的面积。",
+  "given": "y=2x,\\qquad y=x^2",
+  "first": "把图形切成竖直细条。每条的高度是上方函数值减下方函数值，左右端点就是两条曲线的交点。",
+  "rows": [
+    {"step":"联立方程，找到积分区间。"},
+    {"math":"2x=x^2\\ \\Rightarrow\\ x(x-2)=0\\ \\Rightarrow\\ x=0,\\,2"},
+    {
+      "plot": {
+        "xlim": [-0.4,2.65],
+        "ylim": [-0.65,5.65],
+        "functions": [{"expr":"2*x","label":"直线  y = 2x"},{"expr":"x**2","label":"抛物线  y = x²"}],
+        "shade": [{"domain":[0,2],"upper":0,"lower":1}],
+        "points": [{"at":[0,0],"label":"(0, 0)","position":"nw"},{"at":[2,4],"label":"(2, 4)","position":"se"}]
+      }
+    },
+    {"step":"区间内直线在上，细条高度始终非负。"},
+    {"math":"2x-x^2=x(2-x)\\geq 0,\\quad 0\\leq x\\leq 2"},
+    {"step":"累加所有细条的面积，代入上下限。"},
+    {"math":"S=\\int_0^2(2x-x^2)\\,dx=\\left[x^2-\\frac{x^3}{3}\\right]_0^2"},
+    {"math":"S=\\left(4-\\frac{8}{3}\\right)-0"},
+    {"check":"底宽为 2，细条最高为 1，面积应小于 2。"},
+    {"pitfall":"若两条曲线上下位置互换，要在交点处分段。"},
+    {"result":"S=\\frac{4}{3}"}
+  ]
+}

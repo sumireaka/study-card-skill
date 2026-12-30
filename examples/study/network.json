@@ -1,0 +1,243 @@
+{
+  "topic": "直流电路  /  串并联",
+  "title": "先找同一对节点",
+  "question": "理想电源为 12 V。求干路电流和两条并联支路的电流，方向按图中箭头取正。",
+  "first": "沿理想导线走，电势不变。右边两只电阻的上端都通到 B，下端都通到 E，所以它们并联。",
+  "rows": [
+    {
+      "circuit": {
+        "nodes": {
+          "A": [
+            0,
+            4
+          ],
+          "B": [
+            4,
+            4
+          ],
+          "C": [
+            7.5,
+            4
+          ],
+          "D": [
+            7.5,
+            0
+          ],
+          "E": [
+            4,
+            0
+          ],
+          "F": [
+            0,
+            0
+          ]
+        },
+        "branches": [
+          {
+            "kind": "voltage",
+            "from": "F",
+            "to": "A",
+            "positive": "to",
+            "label": "12 V"
+          },
+          {
+            "kind": "resistor",
+            "from": "A",
+            "to": "B",
+            "label": "R1 = 2 Ω",
+            "positive": "from",
+            "current": {
+              "direction": "forward",
+              "label": "I"
+            }
+          },
+          {
+            "kind": "wire",
+            "from": "B",
+            "to": "C"
+          },
+          {
+            "kind": "resistor",
+            "from": "B",
+            "to": "E",
+            "label": "R2 = 3 Ω",
+            "current": {
+              "direction": "forward",
+              "label": "I2"
+            }
+          },
+          {
+            "kind": "resistor",
+            "from": "C",
+            "to": "D",
+            "label": "R3 = 6 Ω",
+            "current": {
+              "direction": "forward",
+              "label": "I3"
+            }
+          },
+          {
+            "kind": "wire",
+            "from": "D",
+            "to": "E"
+          },
+          {
+            "kind": "wire",
+            "from": "E",
+            "to": "F"
+          }
+        ],
+        "ground": [
+          "F"
+        ],
+        "labels": [
+          {
+            "node": "B",
+            "label": "B",
+            "position": "ne"
+          },
+          {
+            "node": "E",
+            "label": "E",
+            "position": "se"
+          }
+        ]
+      }
+    },
+    {
+      "step": "先合并两条并联支路，再加上串联电阻。"
+    },
+    {
+      "math": "R_{BE}=\\frac{3\\times 6}{3+6}=2\\,\\Omega,\\qquad R=2+2=4\\,\\Omega"
+    },
+    {
+      "step": "先求总电流，再求并联部分的电压。"
+    },
+    {
+      "math": "I=\\frac{12}{4}=3\\,\\mathrm{A},\\quad U_{BE}=3\\times 2=6\\,\\mathrm{V}"
+    },
+    {
+      "step": "两个支路电压相同，分别用欧姆定律。"
+    },
+    {
+      "math": "I_2=\\frac{6}{3}=2\\,\\mathrm{A},\\qquad I_3=\\frac{6}{6}=1\\,\\mathrm{A}"
+    },
+    {
+      "check": "流入 B 点的 3 A，恰好等于两条支路电流之和。"
+    },
+    {
+      "pitfall": "并联部分只分到 6 V，不能直接用电源电压除以支路电阻。"
+    },
+    {
+      "result": "I=3\\,\\mathrm{A},\\quad I_2=2\\,\\mathrm{A},\\quad I_3=1\\,\\mathrm{A}"
+    }
+  ],
+  "review": {
+    "subject": "物理",
+    "chapter": "直流电路",
+    "knowledge": "串并联与电流守恒",
+    "figures": [
+      {
+        "circuit": {
+          "nodes": {
+            "A": [
+              0,
+              4
+            ],
+            "B": [
+              4,
+              4
+            ],
+            "C": [
+              7.5,
+              4
+            ],
+            "D": [
+              7.5,
+              0
+            ],
+            "E": [
+              4,
+              0
+            ],
+            "F": [
+              0,
+              0
+            ]
+          },
+          "branches": [
+            {
+              "kind": "voltage",
+              "from": "F",
+              "to": "A",
+              "positive": "to",
+              "label": "12 V"
+            },
+            {
+              "kind": "resistor",
+              "from": "A",
+              "to": "B",
+              "label": "R1 = 2 Ω",
+              "positive": "from",
+              "current": {
+                "direction": "forward",
+                "label": "I"
+              }
+            },
+            {
+              "kind": "wire",
+              "from": "B",
+              "to": "C"
+            },
+            {
+              "kind": "resistor",
+              "from": "B",
+              "to": "E",
+              "label": "R2 = 3 Ω",
+              "current": {
+                "direction": "forward",
+                "label": "I2"
+              }
+            },
+            {
+              "kind": "resistor",
+              "from": "C",
+              "to": "D",
+              "label": "R3 = 6 Ω",
+              "current": {
+                "direction": "forward",
+                "label": "I3"
+              }
+            },
+            {
+              "kind": "wire",
+              "from": "D",
+              "to": "E"
+            },
+            {
+              "kind": "wire",
+              "from": "E",
+              "to": "F"
+            }
+          ],
+          "ground": [
+            "F"
+          ],
+          "labels": [
+            {
+              "node": "B",
+              "label": "B",
+              "position": "ne"
+            },
+            {
+              "node": "E",
+              "label": "E",
+              "position": "se"
+            }
+          ]
+        }
+      }
+    ],
+    "hint": "遮住答案，先沿理想导线找到两个等势节点。"
+  }
+}

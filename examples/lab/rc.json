@@ -1,0 +1,60 @@
+{
+  "topic": "电路实验室   /   一阶响应",
+  "title": "电容充电有多快",
+  "question": "1 V 阶跃驱动图中电路。电容初始电压为零，求 1 ms 时的输出与截止频率。",
+  "first": "电容电压不能突变。先用电阻和电容算出时间常数，再把观察时刻换成它的倍数。",
+  "rows": [
+    {
+      "circuit": {
+        "nodes": {"I":[0,3],"O":[4,3],"G":[4,0]},
+        "branches": [
+          {
+            "kind": "resistor",
+            "from": "I",
+            "to": "O",
+            "id": "R",
+            "value": 1,
+            "unit": "kΩ",
+            "current": {"direction":"forward","label":"i"}
+          },
+          {"kind":"capacitor","from":"O","to":"G","id":"C","value":1,"unit":"μF","positive":"from"}
+        ],
+        "ground": ["G"],
+        "labels": [{"node":"I","label":"Vin"},{"node":"O","label":"Vout"}]
+      }
+    },
+    {"step":"输出取电容两端。一个时间常数后，电压达到终值的约 63.2%。"},
+    {"math":"\\tau=RC=1\\,\\mathrm{ms},\\quad v_o(t)=1-e^{-t/\\tau}\\;\\mathrm{(V)}"},
+    {"response":{"model":"RC","R":1000,"C":1e-06,"volts":1,"views":["step","frequency"]}},
+    {"step":"幅值降为直流值的 1/√2 时，增益约为 −3.01 dB。"},
+    {"math":"f_c=\\frac{1}{2\\pi RC}"},
+    {"pitfall":"角频率换算成赫兹要除以 2π。"},
+    {"result":"v_o(1\\,\\mathrm{ms})\\approx0.632\\,\\mathrm{V},\\quad f_c\\approx159.15\\,\\mathrm{Hz}"}
+  ],
+  "review": {
+    "subject": "电子技术",
+    "chapter": "一阶响应",
+    "knowledge": "一阶响应",
+    "figures": [
+      {
+        "circuit": {
+          "nodes": {"I":[0,3],"O":[4,3],"G":[4,0]},
+          "branches": [
+            {
+              "kind": "resistor",
+              "from": "I",
+              "to": "O",
+              "id": "R",
+              "value": 1,
+              "unit": "kΩ",
+              "current": {"direction":"forward","label":"i"}
+            },
+            {"kind":"capacitor","from":"O","to":"G","id":"C","value":1,"unit":"μF","positive":"from"}
+          ],
+          "ground": ["G"],
+          "labels": [{"node":"I","label":"Vin"},{"node":"O","label":"Vout"}]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,560 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "math-solution-image",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {"pages":{"$ref":"#/$defs/pages"}},
+      "required": ["pages"],
+      "additionalProperties": false
+    },
+    {"$ref":"#/$defs/page"},
+    {"$ref":"#/$defs/pages"}
+  ],
+  "$defs": {
+    "mark": {
+      "type": "object",
+      "properties": {
+        "box": {"type":"array","items":{"type":"integer","minimum":0,"maximum":500000},"minItems":4,"maxItems":4},
+        "label": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"},
+        "color": {"type":"string","enum":["blue","green","red","orange"]}
+      },
+      "required": ["box"],
+      "additionalProperties": false
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "path": {"type":"string","minLength":1,"maxLength":1024,"pattern":"\\S"},
+        "crop": {"type":"array","items":{"type":"integer","minimum":0,"maximum":500000},"minItems":4,"maxItems":4},
+        "marks": {"type":"array","items":{"$ref":"#/$defs/mark"},"minItems":0,"maxItems":24}
+      },
+      "required": ["path"],
+      "additionalProperties": false
+    },
+    "curve": {
+      "type": "object",
+      "properties": {
+        "expr": {"type":"string","minLength":1,"maxLength":280,"pattern":"\\S"},
+        "domain": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "breaks": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+          "minItems": 0,
+          "maxItems": 48
+        },
+        "label": {"type":"string","minLength":1,"maxLength":52,"pattern":"\\S"}
+      },
+      "required": ["expr"],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "label": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+        "open": {"type":"boolean"},
+        "position": {"type":"string","enum":["nw","ne","sw","se"]},
+        "curves": {"type":"array","items":{"type":"integer","minimum":0,"maximum":5},"minItems":1,"maxItems":6}
+      },
+      "required": ["at"],
+      "additionalProperties": false
+    },
+    "plot": {
+      "type": "object",
+      "properties": {
+        "xlim": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "ylim": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "functions": {"type":"array","items":{"$ref":"#/$defs/curve"},"minItems":1,"maxItems":6},
+        "points": {"type":"array","items":{"$ref":"#/$defs/point"},"minItems":0,"maxItems":18},
+        "tangents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "array",
+                "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "slope": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+              "label": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"}
+            },
+            "required": ["at","slope"],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 6
+        },
+        "asymptotes": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {"x":{"type":"number","minimum":-1000000000,"maximum":1000000000}},
+                "required": ["x"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {"y":{"type":"number","minimum":-1000000000,"maximum":1000000000}},
+                "required": ["y"],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 18
+        },
+        "shade": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "domain": {
+                "type": "array",
+                "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "upper": {"type":"integer","minimum":0,"maximum":5},
+              "lower": {"type":"integer","minimum":0,"maximum":5}
+            },
+            "required": ["domain","upper"],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "axes": {"type":"boolean"}
+      },
+      "required": ["xlim","ylim","functions"],
+      "additionalProperties": false
+    },
+    "branch": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["resistor","capacitor","inductor","voltage","current","switch","diode","wire"]
+        },
+        "from": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+        "to": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+        "label": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+        "positive": {"type":"string","enum":["from","to"]},
+        "closed": {"type":"boolean"},
+        "current": {
+          "type": "object",
+          "properties": {
+            "direction": {"type":"string","enum":["forward","reverse"]},
+            "label": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"}
+          },
+          "required": ["direction"],
+          "additionalProperties": false
+        },
+        "side": {"type":"string","enum":["left","right"]},
+        "value": {"type":"number","minimum":-1000000000.0,"maximum":1000000000.0},
+        "unit": {"type":"string","minLength":1,"maxLength":8,"pattern":"\\S"},
+        "id": {"type":"string","minLength":1,"maxLength":20,"pattern":"\\S"}
+      },
+      "required": ["kind","from","to"],
+      "additionalProperties": false
+    },
+    "circuit": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "object",
+          "propertyNames": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+          "minProperties": 2,
+          "maxProperties": 64,
+          "additionalProperties": {
+            "type": "array",
+            "items": {"type":"number","minimum":-1000000000,"maximum":1000000000},
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "branches": {"type":"array","items":{"$ref":"#/$defs/branch"},"minItems":1,"maxItems":96},
+        "ground": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "node": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+              "label": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+              "position": {"type":"string","enum":["nw","ne","sw","se"]}
+            },
+            "required": ["node","label"],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 20
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": {"type":"string","minLength":1,"maxLength":20,"pattern":"\\S"},
+              "between": {
+                "type": "array",
+                "items": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": ["part","between"],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "devices": {"type":"array","items":{"$ref":"#/$defs/device"},"minItems":1,"maxItems":8}
+      },
+      "required": ["nodes","branches"],
+      "additionalProperties": false
+    },
+    "species": {
+      "type": "object",
+      "properties": {
+        "formula": {"type":"string","minLength":1,"maxLength":90,"pattern":"^(e|[A-Z(][A-Za-z0-9()]*)$"},
+        "coefficient": {"type":"integer","minimum":1,"maximum":999},
+        "charge": {"type":"integer","minimum":-20,"maximum":20},
+        "state": {"type":"string","enum":["s","l","g","aq"]}
+      },
+      "required": ["formula"],
+      "additionalProperties": false
+    },
+    "reaction": {
+      "type": "object",
+      "properties": {
+        "reactants": {"type":"array","items":{"$ref":"#/$defs/species"},"minItems":1,"maxItems":10},
+        "products": {"type":"array","items":{"$ref":"#/$defs/species"},"minItems":1,"maxItems":10},
+        "condition": {"type":"string","minLength":1,"maxLength":32,"pattern":"\\S"},
+        "reversible": {"type":"boolean"}
+      },
+      "required": ["reactants","products"],
+      "additionalProperties": false
+    },
+    "molecule": {
+      "type": "object",
+      "properties": {
+        "smiles": {"type":"string","minLength":1,"maxLength":512,"pattern":"\\S"},
+        "label": {"type":"string","minLength":1,"maxLength":80,"pattern":"\\S"}
+      },
+      "required": ["smiles"],
+      "additionalProperties": false
+    },
+    "cell": {
+      "oneOf": [
+        {"type":"string","minLength":1,"maxLength":200,"pattern":"\\S"},
+        {"type":"number","minimum":-1000000000,"maximum":1000000000},
+        {
+          "type": "object",
+          "properties": {"math":{"type":"string","minLength":1,"maxLength":280,"pattern":"\\S"},"approx":{"type":"boolean"}},
+          "required": ["math"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "headers": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":80,"pattern":"\\S"},
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "rows": {
+          "type": "array",
+          "items": {"type":"array","items":{"$ref":"#/$defs/cell"},"minItems":1,"maxItems":12},
+          "minItems": 1,
+          "maxItems": 160
+        }
+      },
+      "required": ["headers","rows"],
+      "additionalProperties": false
+    },
+    "matrix": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {"type":"string","minLength":1,"maxLength":280,"pattern":"\\S"},
+                {"type":"number","minimum":-1000000000,"maximum":1000000000}
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 18
+          },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "left": {"type":"string","minLength":1,"maxLength":128,"pattern":"\\S"},
+        "right": {"type":"string","minLength":1,"maxLength":128,"pattern":"\\S"},
+        "style": {"type":"string","enum":["bmatrix","pmatrix","matrix","vmatrix","cases"]}
+      },
+      "required": ["rows"],
+      "additionalProperties": false
+    },
+    "result": {
+      "oneOf": [
+        {"type":"string","minLength":1,"maxLength":1400,"pattern":"\\S"},
+        {
+          "type": "object",
+          "properties": {
+            "text": {"type":"string","minLength":1,"maxLength":500,"pattern":"\\S"},
+            "math": {"type":"string","minLength":1,"maxLength":1400,"pattern":"\\S"}
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "row": {
+      "type": "object",
+      "properties": {
+        "step": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "note": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "math": {"type":"string","minLength":1,"maxLength":1400,"pattern":"\\S"},
+        "result": {"$ref":"#/$defs/result"},
+        "check": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "pitfall": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "plot": {"$ref":"#/$defs/plot"},
+        "circuit": {"$ref":"#/$defs/circuit"},
+        "molecule": {
+          "oneOf": [
+            {"$ref":"#/$defs/molecule"},
+            {"type":"array","items":{"$ref":"#/$defs/molecule"},"minItems":1,"maxItems":3}
+          ]
+        },
+        "reaction": {"$ref":"#/$defs/reaction"},
+        "table": {"$ref":"#/$defs/table"},
+        "matrix": {"$ref":"#/$defs/matrix"},
+        "logic": {"$ref":"#/$defs/logic"},
+        "response": {"$ref":"#/$defs/response"}
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "title": {"type":"string","minLength":1,"maxLength":180,"pattern":"\\S"},
+        "topic": {"type":"string","minLength":1,"maxLength":34,"pattern":"\\S"},
+        "question": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "given": {"type":"string","minLength":1,"maxLength":1400,"pattern":"\\S"},
+        "first": {"type":"string","minLength":1,"maxLength":2400,"pattern":"\\S"},
+        "photo": {"$ref":"#/$defs/photo"},
+        "rows": {"type":"array","items":{"$ref":"#/$defs/row"},"minItems":1,"maxItems":256},
+        "review": {"$ref":"#/$defs/review"}
+      },
+      "required": ["title","rows"],
+      "additionalProperties": false
+    },
+    "pages": {"type":"array","items":{"$ref":"#/$defs/page"},"minItems":1,"maxItems":60},
+    "promptFigure": {
+      "type": "object",
+      "properties": {
+        "math": {"type":"string","minLength":1,"maxLength":1400,"pattern":"\\S"},
+        "plot": {"$ref":"#/$defs/plot"},
+        "circuit": {"$ref":"#/$defs/circuit"},
+        "molecule": {
+          "oneOf": [
+            {"$ref":"#/$defs/molecule"},
+            {"type":"array","items":{"$ref":"#/$defs/molecule"},"minItems":1,"maxItems":3}
+          ]
+        },
+        "reaction": {"$ref":"#/$defs/reaction"},
+        "table": {"$ref":"#/$defs/table"},
+        "matrix": {"$ref":"#/$defs/matrix"},
+        "logic": {"$ref":"#/$defs/logic"},
+        "response": {"$ref":"#/$defs/response"}
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "subject": {"type":"string","minLength":1,"maxLength":32,"pattern":"\\S"},
+        "chapter": {"type":"string","minLength":1,"maxLength":60,"pattern":"\\S"},
+        "type": {"type":"string","minLength":1,"maxLength":48,"pattern":"\\S"},
+        "date": {"type":"string","minLength":1,"maxLength":10,"pattern":"\\S"},
+        "knowledge": {"type":"string","minLength":1,"maxLength":120,"pattern":"\\S"},
+        "reason": {"type":"string","minLength":1,"maxLength":240,"pattern":"\\S"},
+        "hint": {"type":"string","minLength":1,"maxLength":240,"pattern":"\\S"},
+        "tags": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"},
+          "minItems": 0,
+          "maxItems": 24
+        },
+        "figures": {"type":"array","items":{"$ref":"#/$defs/promptFigure"},"minItems":0,"maxItems":8},
+        "include_photo": {"type":"boolean"}
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "signals": {
+      "type": "object",
+      "propertyNames": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+      "minProperties": 1,
+      "maxProperties": 12,
+      "additionalProperties": {"type":"string","minLength":1,"maxLength":128,"pattern":"^[01]+$"}
+    },
+    "gate": {
+      "type": "object",
+      "properties": {
+        "op": {"type":"string","enum":["and","or","not","nand","nor","xor","xnor","mux","decode","buf"]},
+        "in": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "out": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+        "code": {"type":"integer","minimum":0,"maximum":15}
+      },
+      "required": ["op","in","out"],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "kind": {"type":"string","enum":["dff","tff","jkff","counter"]},
+        "data": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "clock": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+        "initial": {"type":"integer","minimum":0,"maximum":255},
+        "edge": {"type":"string","enum":["rising","falling"]},
+        "modulus": {"type":"integer","minimum":2,"maximum":256}
+      },
+      "required": ["kind","clock","initial","edge"],
+      "additionalProperties": false
+    },
+    "timing": {
+      "type": "object",
+      "properties": {
+        "times": {
+          "type": "array",
+          "items": {"type":"number","minimum":0,"maximum":1000000000.0},
+          "minItems": 2,
+          "maxItems": 32
+        },
+        "end": {"type":"number","minimum":0,"maximum":1000000000.0},
+        "unit": {"type":"string","enum":["s","ms","us","ns"]},
+        "signals": {"$ref":"#/$defs/signals"},
+        "delay": {"type":"number","minimum":0,"maximum":1000000000.0},
+        "expected": {"$ref":"#/$defs/signals"}
+      },
+      "required": ["times","end","unit","signals"],
+      "additionalProperties": false
+    },
+    "logic": {
+      "type": "object",
+      "properties": {
+        "inputs": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+          "minItems": 1,
+          "maxItems": 6
+        },
+        "outputs": {
+          "type": "array",
+          "items": {"type":"string","minLength":1,"maxLength":7,"pattern":"^[A-Za-z][A-Za-z0-9]*$"},
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "gates": {"type":"array","items":{"$ref":"#/$defs/gate"},"minItems":1,"maxItems":12},
+        "state": {"$ref":"#/$defs/state"},
+        "views": {
+          "type": "array",
+          "items": {"type":"string","enum":["diagram","table","expression","kmap","wave","inputs"]},
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "expect": {"$ref":"#/$defs/signals"},
+        "timing": {"$ref":"#/$defs/timing"}
+      },
+      "required": ["inputs","outputs","views"],
+      "additionalProperties": false
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "kind": {"type":"string","enum":["opamp","npn","pnp","nmos","pmos"]},
+        "at": {
+          "type": "array",
+          "items": {"type":"number","minimum":-1000000000.0,"maximum":1000000000.0},
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "pins": {
+          "type": "object",
+          "propertyNames": {"type":"string","minLength":1,"maxLength":12,"pattern":"\\S"},
+          "minProperties": 3,
+          "maxProperties": 3,
+          "additionalProperties": {"type":"string","minLength":1,"maxLength":40,"pattern":"\\S"}
+        }
+      },
+      "required": ["kind","at","pins"],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "model": {"type":"string","enum":["RC","RL"]},
+        "R": {"type":"number","minimum":1e-12,"maximum":1000000000000.0},
+        "C": {"type":"number","minimum":1e-15,"maximum":1000000.0},
+        "L": {"type":"number","minimum":1e-15,"maximum":1000000.0},
+        "volts": {"type":"number","minimum":1e-09,"maximum":1000000.0},
+        "views": {"type":"array","items":{"type":"string","enum":["step","frequency"]},"minItems":1,"maxItems":2}
+      },
+      "required": ["model","R","volts","views"],
+      "additionalProperties": false
+    }
+  }
+}

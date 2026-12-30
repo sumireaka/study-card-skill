@@ -1,0 +1,45 @@
+{
+  "topic": "电路实验室   /   有源器件",
+  "title": "NMOS 输出电压",
+  "question": "图中负载电阻的电流为 1 mA，求对地输出电压。",
+  "first": "已知上拉电阻电流，先由欧姆定律求压降，不必猜测器件参数。",
+  "rows": [
+    {
+      "circuit": {
+        "nodes": {"I":[-3,-1.1666666666666667],"V":[0,3.8],"Z":[0,-2.6]},
+        "devices": [{"kind":"nmos","at":[0,0],"pins":{"gate":"G","drain":"D","source":"S"}}],
+        "branches": [
+          {"kind":"wire","from":"I","to":"G"},
+          {"kind":"resistor","from":"V","to":"D","id":"R","value":2,"unit":"kΩ"},
+          {"kind":"wire","from":"S","to":"Z"}
+        ],
+        "ground": ["Z"],
+        "labels": [{"node":"V","label":"+5 V"},{"node":"I","label":"G (in)"},{"node":"D","label":"D (out)"}]
+      }
+    },
+    {"step":"从电源沿电流方向，减去负载压降。"},
+    {"math":"V_o=5\\,\\mathrm{V}-1\\,\\mathrm{mA}\\times2\\,\\mathrm{k\\Omega}"},
+    {"pitfall":"电阻压降与输出电压的参考点不同。"},
+    {"result":"V_o=3\\,\\mathrm{V}"}
+  ],
+  "review": {
+    "subject": "电子技术",
+    "chapter": "有源器件",
+    "knowledge": "有源器件",
+    "figures": [
+      {
+        "circuit": {
+          "nodes": {"I":[-3,-1.1666666666666667],"V":[0,3.8],"Z":[0,-2.6]},
+          "devices": [{"kind":"nmos","at":[0,0],"pins":{"gate":"G","drain":"D","source":"S"}}],
+          "branches": [
+            {"kind":"wire","from":"I","to":"G"},
+            {"kind":"resistor","from":"V","to":"D","id":"R","value":2,"unit":"kΩ"},
+            {"kind":"wire","from":"S","to":"Z"}
+          ],
+          "ground": ["Z"],
+          "labels": [{"node":"V","label":"+5 V"},{"node":"I","label":"G (in)"},{"node":"D","label":"D (out)"}]
+        }
+      }
+    ]
+  }
+}

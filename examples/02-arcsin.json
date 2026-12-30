@@ -1,0 +1,25 @@
+{
+  "topic": "不定积分  /  换元与分部积分",
+  "title": "反三角函数旁的根号提示了什么",
+  "question": "求下列不定积分。",
+  "given": "I=\\int \\frac{(1+x^2)\\arcsin x}{x^2\\sqrt{1-x^2}}\\,dx",
+  "first": "观察分母的根号。它的倒数恰好是反正弦函数的导数。把反正弦整体换成 t，就能同时消去根号。",
+  "rows": [
+    {"step":"换元，再把分子两项分别除以分母。"},
+    {"math":"t=\\arcsin x,\\quad dt=\\frac{dx}{\\sqrt{1-x^2}},\\quad x=\\sin t"},
+    {"math":"I=\\frac{t^2}{2}+\\int t\\,\\csc^2 t\\,dt"},
+    {"step":"把 t 留作求导项，余割平方直接积分。"},
+    {"math":"u=t,\\quad dv=\\csc^2 t\\,dt,\\quad v=-\\cot t"},
+    {"math":"\\int t\\,\\csc^2 t\\,dt=-t\\cot t+\\ln|\\sin t|"},
+    {"step":"在反正弦的值域内，余弦非负。"},
+    {"math":"\\cot t=\\frac{\\cos t}{\\sin t}=\\frac{\\sqrt{1-x^2}}{x}"},
+    {"check":"对分部积分的结果求导，两项中的余切正好相消。"},
+    {"pitfall":"x 可能为负，对数里要保留绝对值。零点两侧的积分常数可不同。"},
+    {
+      "result": {
+        "math": "\\frac{(\\arcsin x)^2}{2}-\\frac{\\sqrt{1-x^2}}{x}\\arcsin x+\\ln|x|+C",
+        "text": "适用区间为 (−1, 0) 或 (0, 1)。"
+      }
+    }
+  ]
+}

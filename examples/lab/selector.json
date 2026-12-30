@@ -1,0 +1,44 @@
+[
+  {
+    "topic": "电路实验室   /   组合逻辑",
+    "title": "怎样选择一路数据",
+    "question": "选择位 S 为 0 时取 A，为 1 时取 B。写出输出 Y。",
+    "first": "把 S 看成两只互补的开关，先分别列出允许 A 和 B 通过的条件。",
+    "rows": [
+      {"step":"选择端在上，两路数据依次为 A、B。"},
+      {
+        "logic": {
+          "inputs": ["S","A","B"],
+          "outputs": ["Y"],
+          "gates": [{"op":"mux","in":["S","A","B"],"out":"Y"}],
+          "views": ["diagram","table"],
+          "expect": {"Y":"00110101"}
+        }
+      },
+      {"pitfall":"注意数据端顺序，交换两路会改变选择条件。"},
+      {"result":"Y=\\overline{S}A+SB"}
+    ],
+    "review": {"subject":"电子技术","chapter":"组合逻辑","knowledge":"组合逻辑"}
+  },
+  {
+    "topic": "电路实验室   /   组合逻辑",
+    "title": "译码器的有效输入",
+    "question": "二位高有效译码器的第 2 路在何时有效？A 为高位。",
+    "first": "把编号 2 写成两位二进制，逐位比较输入。",
+    "rows": [
+      {"step":"译码器只在输入等于指定码时输出 1。"},
+      {
+        "logic": {
+          "inputs": ["A","B"],
+          "outputs": ["Y2"],
+          "gates": [{"op":"decode","in":["A","B"],"out":"Y2","code":2}],
+          "views": ["diagram","expression","kmap"],
+          "expect": {"Y2":"0010"}
+        }
+      },
+      {"pitfall":"低有效输出要取反。"},
+      {"result":"Y_2=A\\overline{B}"}
+    ],
+    "review": {"subject":"电子技术","chapter":"组合逻辑","knowledge":"组合逻辑"}
+  }
+]

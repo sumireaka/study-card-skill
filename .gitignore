@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.ruff_cache/
+.pytest_cache/
+math-images/
+output/
+notebook/
+*.sqlite*
+font-path.txt
+.installed.json
+.env
+*.zip
+*.pdf

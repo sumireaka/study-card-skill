@@ -1,0 +1,3 @@
+interface:
+  display_name: "拍题解题卡"
+  short_description: "识别数学、电路和化学题图，讲清第一步并生成清晰的手机解题卡"

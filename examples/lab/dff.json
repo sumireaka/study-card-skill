@@ -1,0 +1,51 @@
+{
+  "topic": "电路实验室   /   时序逻辑",
+  "title": "只在有效沿读取 D",
+  "question": "上升沿触发的 D 触发器初始 Q = 0。根据灰色输入波形，画出理想输出与延迟 0.3 ns 的输出。",
+  "first": "先圈出时钟从 0 跳到 1 的位置。其余时刻，D 改变也不会立刻更新 Q。",
+  "rows": [
+    {"step":"在 2、6 ns 读取 D，分别得到 1 和 0。"},
+    {
+      "logic": {
+        "inputs": ["CLK","D"],
+        "outputs": ["Q"],
+        "state": {"clock":"CLK","initial":0,"kind":"dff","data":["D"],"edge":"rising"},
+        "views": ["diagram","wave"],
+        "timing": {
+          "times": [0,1,2,3,4,5,6,7,8,9],
+          "end": 10,
+          "unit": "ns",
+          "signals": {"CLK":"0011001100","D":"0111100011"},
+          "delay": 0.3,
+          "expected": {"Q":"0011110000"}
+        }
+      }
+    },
+    {"check":"8 ns 时 D 再次变高，但没有新的上升沿。"},
+    {"pitfall":"固定延迟是题设模型，不能从理想真值表推断器件的实测延迟。"},
+    {"result":{"text":"Q 理想高电平区间为 [2, 6) ns。计入延迟后为 [2.3, 6.3) ns。"}}
+  ],
+  "review": {
+    "subject": "电子技术",
+    "chapter": "时序逻辑",
+    "knowledge": "时序逻辑",
+    "figures": [
+      {
+        "logic": {
+          "inputs": ["CLK","D"],
+          "outputs": ["Q"],
+          "state": {"clock":"CLK","initial":0,"kind":"dff","data":["D"],"edge":"rising"},
+          "views": ["inputs"],
+          "timing": {
+            "times": [0,1,2,3,4,5,6,7,8,9],
+            "end": 10,
+            "unit": "ns",
+            "signals": {"CLK":"0011001100","D":"0111100011"},
+            "delay": 0.3,
+            "expected": {"Q":"0011110000"}
+          }
+        }
+      }
+    ]
+  }
+}

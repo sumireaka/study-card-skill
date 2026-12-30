@@ -1,0 +1,59 @@
+{
+  "pages": [
+    {
+      "title": "第 1 题｜反三角换元",
+      "rows": [
+        {
+          "math": "I=\\int \\frac{(1+x^2)\\arcsin x}{x^2\\sqrt{1-x^2}}\\,dx"
+        },
+        {
+          "step": "① 令 t = arcsin x，消去根号"
+        },
+        {
+          "math": "dt=\\frac{dx}{\\sqrt{1-x^2}},\\quad x=\\sin t"
+        },
+        {
+          "math": "I=\\int t\\left(1+\\frac{1}{\\sin^2 t}\\right)dt"
+        },
+        {
+          "step": "② 分部积分"
+        },
+        {
+          "math": "I=\\frac{t^2}{2}-t\\cot t+\\ln|\\sin t|+C"
+        },
+        {
+          "step": "③ 代回 x"
+        },
+        {
+          "result": "\\frac{(\\arcsin x)^2}{2}-\\frac{\\sqrt{1-x^2}}{x}\\arcsin x+\\ln|x|+C"
+        }
+      ]
+    },
+    {
+      "title": "第 2 题｜二重根",
+      "rows": [
+        {
+          "math": "4y''+4y'+y=0,\\quad y(0)=2,\\quad y'(0)=0"
+        },
+        {
+          "step": "① 解特征方程，发现二重根"
+        },
+        {
+          "math": "(2r+1)^2=0\\Rightarrow r=-\\frac{1}{2}"
+        },
+        {
+          "math": "y=(C_1+C_2x)e^{-x/2}"
+        },
+        {
+          "step": "② 代入初值"
+        },
+        {
+          "math": "C_1=2,\\quad C_2-\\frac{C_1}{2}=0"
+        },
+        {
+          "result": "y=(2+x)e^{-x/2}"
+        }
+      ]
+    }
+  ]
+}

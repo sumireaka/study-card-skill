@@ -1,0 +1,32 @@
+{
+  "title": "开关断开后哪条支路还有电流",
+  "topic": "电路识图  /  并联支路",
+  "question": "理想直流电流源向上供电。图中开关断开，电路已稳定。哪条支路能持续导通？",
+  "first": "先沿着导线找回路，再看元件在直流稳态下的特性。断开的开关会截断它所在的整条支路。",
+  "rows": [
+    {
+      "circuit": {
+        "nodes": {"A":[0,0],"B":[0,6],"C":[3.3,6],"D":[3.3,3],"E":[3.3,0],"F":[6.6,6],"G":[6.6,3],"H":[6.6,0]},
+        "branches": [
+          {"kind":"current","from":"A","to":"B","label":"I"},
+          {"kind":"wire","from":"B","to":"C"},
+          {"kind":"wire","from":"C","to":"F"},
+          {"kind":"switch","from":"C","to":"D","label":"S","closed":false},
+          {"kind":"capacitor","from":"D","to":"E","label":"C"},
+          {"kind":"inductor","from":"F","to":"G","label":"L"},
+          {"kind":"diode","from":"G","to":"H","label":"D"},
+          {"kind":"wire","from":"H","to":"E"},
+          {"kind":"wire","from":"E","to":"A"}
+        ],
+        "ground": ["A"]
+      }
+    },
+    {"step":"中间支路的开关断开，电容没有持续电流。"},
+    {"math":"I_C=0"},
+    {"step":"右支路的电感在直流稳态下等效为导线，二极管正向导通。以向下为正。"},
+    {"math":"I_L=I_D=I"},
+    {"check":"上端节点流入的电流与流向右支路的电流相等。"},
+    {"pitfall":"稳态下的电感等效关系不能直接用于开关刚动作的瞬间。"},
+    {"result":{"text":"右侧电感与二极管串联的支路持续导通。"}}
+  ]
+}

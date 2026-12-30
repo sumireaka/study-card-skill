@@ -1,0 +1,16 @@
+{
+  "topic": "有机化学  /  键线式",
+  "title": "从键线式数出氢原子",
+  "question": "写出乙醇和苯的分子式，并比较它们的结构。",
+  "first": "在键线式里，未标元素的端点和折点代表碳原子。数一数每个碳已形成几条键，再补足四价。",
+  "rows": [
+    {"molecule":[{"smiles":"CCO","label":"乙醇"},{"smiles":"c1ccccc1","label":"苯"}]},
+    {"step":"乙醇有两个碳，分别连着 3 个和 2 个氢。羟基上还有 1 个氢。"},
+    {"math":"\\mathrm{CH_3CH_2OH}\\quad\\Rightarrow\\quad 3+2+1=6"},
+    {"step":"苯环有六个碳，每个碳连一个氢。图中交替的单双键是一种表示法。"},
+    {"math":"6\\times\\mathrm{CH}\\quad\\Rightarrow\\quad\\mathrm{C_6H_6}"},
+    {"check":"两种分子都有 6 个氢，只有乙醇含氧。"},
+    {"pitfall":"OH 中的 O 已明确写出，这个端点不能再算一个碳。苯环的六条碳碳键等价。"},
+    {"result":{"math":"\\mathrm{C_2H_6O}\\qquad\\mathrm{C_6H_6}","text":"左为乙醇，右为苯。"}}
+  ]
+}

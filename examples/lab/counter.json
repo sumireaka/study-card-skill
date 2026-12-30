@@ -1,0 +1,50 @@
+{
+  "topic": "电路实验室   /   时序逻辑",
+  "title": "模四计数器何时回零",
+  "question": "下降沿触发，初态 00。第 4 个下降沿之后输出是多少？",
+  "first": "先数有效沿，再把累计次数除以 4 取余。",
+  "rows": [
+    {"step":"从高位到低位读出 Q1、Q0，依次得到 01、10、11、00。"},
+    {
+      "logic": {
+        "inputs": ["CLK"],
+        "outputs": ["Q1","Q0"],
+        "state": {"clock":"CLK","initial":0,"kind":"counter","modulus":4,"edge":"falling"},
+        "views": ["diagram","wave"],
+        "timing": {
+          "times": [0,1,2,3,4,5,6,7,8,9],
+          "end": 10,
+          "unit": "ns",
+          "signals": {"CLK":"1101010101"},
+          "delay": 0,
+          "expected": {"Q1":"0000111100","Q0":"0011001100"}
+        }
+      }
+    },
+    {"pitfall":"波形初始为高电平，起点不算下降沿。"},
+    {"result":"Q_1 Q_0=00"}
+  ],
+  "review": {
+    "subject": "电子技术",
+    "chapter": "时序逻辑",
+    "knowledge": "时序逻辑",
+    "figures": [
+      {
+        "logic": {
+          "inputs": ["CLK"],
+          "outputs": ["Q1","Q0"],
+          "state": {"clock":"CLK","initial":0,"kind":"counter","modulus":4,"edge":"falling"},
+          "views": ["inputs"],
+          "timing": {
+            "times": [0,1,2,3,4,5,6,7,8,9],
+            "end": 10,
+            "unit": "ns",
+            "signals": {"CLK":"1101010101"},
+            "delay": 0,
+            "expected": {"Q1":"0000111100","Q0":"0011001100"}
+          }
+        }
+      }
+    ]
+  }
+}

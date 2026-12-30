@@ -1,0 +1,24 @@
+{
+  "topic": "化学平衡  /  弱电解质",
+  "title": "乙酸在水中如何电离",
+  "question": "写出乙酸与水的质子转移反应，标明生成物的电荷。",
+  "first": "先找能转移的氢。乙酸羧基中的氢以质子的形式转移给水，水就多了一个氢和一个正电荷。",
+  "rows": [
+    {"step":"乙酸失去质子，形成乙酸根离子。"},
+    {"math":"\\mathrm{CH_3COOH}\\ \\rightarrow\\ \\mathrm{CH_3COO}^{-}+\\mathrm{H}^{+}"},
+    {"step":"水接受质子，形成水合氢离子。"},
+    {"math":"\\mathrm{H_2O}+\\mathrm{H}^{+}\\ \\rightarrow\\ \\mathrm{H_3O}^{+}"},
+    {"step":"合并两步，消去中间写出的质子。乙酸是弱酸，电离过程可逆。"},
+    {
+      "reaction": {
+        "reactants": [{"formula":"CH3COOH"},{"formula":"H2O"}],
+        "products": [{"formula":"CH3COO","charge":-1},{"formula":"H3O","charge":1}],
+        "condition": "水溶液",
+        "reversible": true
+      }
+    },
+    {"check":"两侧各有 2 个碳、6 个氢和 3 个氧，总电荷均为零。"},
+    {"pitfall":"电荷写在右上角。右下角的数字只表示原子个数。"},
+    {"result":{"text":"乙酸根带一个负电荷，水合氢离子带一个正电荷。"}}
+  ]
+}

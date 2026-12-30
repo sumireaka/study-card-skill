@@ -1,0 +1,22 @@
+{
+  "topic": "电路实验室   /   组合逻辑",
+  "title": "半加器的两个输出",
+  "question": "两个二进制位 A、B 相加，不考虑低位进位。写出和位 S、进位 C，并列真值表。",
+  "first": "从 1 + 1 想起。结果为二进制 10，和位归零、进位为一。只有两个输入不同，和位才为一。",
+  "rows": [
+    {"step":"分别用异或门生成和位，用与门生成进位。"},
+    {
+      "logic": {
+        "inputs": ["A","B"],
+        "outputs": ["S","C"],
+        "gates": [{"op":"xor","in":["A","B"],"out":"S"},{"op":"and","in":["A","B"],"out":"C"}],
+        "views": ["diagram","expression","table"],
+        "expect": {"S":"0110","C":"0001"}
+      }
+    },
+    {"check":"每行都满足 A + B = 2C + S。"},
+    {"pitfall":"或门在两个输入均为 1 时输出 1，不能直接作和位。"},
+    {"result":"S=A\\oplus B,\\qquad C=A\\cdot B"}
+  ],
+  "review": {"subject":"电子技术","chapter":"组合逻辑","knowledge":"组合逻辑"}
+}
