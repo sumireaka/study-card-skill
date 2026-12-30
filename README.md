@@ -1,5 +1,8 @@
 # 拍题解题卡 · math-solution-image
 
+![解题卡示例](gallery/03-area.png)
+
+
 给支持图片输入、Skill 与本地 Python 的 Agent 使用。把题图或文字题交给 Agent，默认收到按题分页的高清中文 PNG。卡片从题目的可见线索讲起，解释第一步的选择，再给出推导、验算、易错点和结论。也可以只画一条公式、一个函数图或在题图上做标记。
 
 **职责分工**　[SKILL.md](SKILL.md) 指导 Agent 识题、追问、解题、核对及交付。[scripts/render.py](scripts/render.py) 只接收结构化 JSON，离线排版制图。向脚本传入照片文件本身不会自动识题。识别能力取决于使用的 Agent，不需要额外的模型接口或 TeX 安装。
@@ -66,6 +69,24 @@ $py = '..\.cards-venv\Scripts\python.exe'
 & $py tests/render_examples.py --out-dir .\output\examples
 & $py tests/benchmark.py --runs 5
 ```
+
+
+## macOS / Linux 手动安装
+
+一键安装脚本 `install.ps1` 是 Windows 专属；代码本身是跨平台 Python。macOS / Linux 手动安装：
+
+```bash
+git clone https://github.com/sumireaka/study-card-skill.git
+cd study-card-skill
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# 可选：电路 / 化学结构 / PDF
+pip install -r requirements-optional.txt -r requirements-pdf.txt
+python scripts/render.py assets/example.json --out-dir output
+```
+
+然后把整个目录复制到你的 Agent 的 skills 扫描目录（如 `~/.codex/skills/math-solution-image` 或 `~/.claude/skills/math-solution-image`），并确保 Agent 调用的是上面虚拟环境里的 Python。需要中文字体，缺字时用 `--font` 指定本地字体路径。
 
 ## 数据与绘制
 
